@@ -29,6 +29,10 @@ func getCratesLatest(pkg string) (string, error) {
 		return "", err
 	}
 
+	if len(details.Versions) == 0 {
+		return "", nil
+	}
+
 	return details.Versions[0].Num, nil
 }
 
