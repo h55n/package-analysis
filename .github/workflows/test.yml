@@ -19,7 +19,9 @@ jobs:
       with:
         node-version: 24
     - name: Install libpcap-dev
-      run: sudo apt-get install -y libpcap-dev
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y libpcap-dev
     - name: Run tests
       run: go test -v -skip "TestDownload/crates.io_rand_valid_version" ./...
   run-linter:

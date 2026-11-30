@@ -14,7 +14,9 @@ jobs:
       with:
         go-version-file: 'go.mod'
     - name: Install libpcap-dev
-      run: sudo apt-get install -y libpcap-dev
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y libpcap-dev
     - run: go build -o scheduler ./cmd/scheduler
     - run: go build -o worker ./cmd/worker
     - run: go build -o analyze ./cmd/analyze
